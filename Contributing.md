@@ -1,6 +1,6 @@
 If you have _any_ problems at all leave a GitHub issue or a discussion post!
 
-## Simple contribution
+## Custom contribution
 
 The easiest way to contribute is by updating the [custom pattern database](https://github.com/brootware/PyRedactKit/blob/main/custom.json).
 
