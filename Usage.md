@@ -6,6 +6,12 @@
 python -m pip install --upgrade pyredactkit
 ```
 
+**Note** : If you are using govtech version, you can use `redactor` from the powershell terminal instead. E.g:
+
+```bash
+redactor 'this is my ip:127.0.0.1. my email is broot@outlook.com. secret link is github.com'
+```
+
 To redact a text glob from terminal.
 
 ```bash
