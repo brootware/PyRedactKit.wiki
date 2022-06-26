@@ -1,3 +1,4 @@
-Welcome to the PyRedactKit wiki!
+Welcome to the PyRedactKit's Documentation Page!
 
-* [Contributing](https://github.com/brootware/PyRedactKit/wiki/Contributing)
+* [Usage](./Usage.md)
+* [Contributing](./Contributing.md)
