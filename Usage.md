@@ -1,5 +1,3 @@
-# Usage
-
 ## Quick Installation and basic usage
 
 ```bash
