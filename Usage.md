@@ -16,7 +16,7 @@ To redact a text glob from terminal.
 pyredactkit 'this is my ip:127.0.0.1. my email is broot@outlook.com. secret link is github.com'
 ```
 
-This will create a redacted file and a hashshadow file which you can later use to unredact them.
+This will create a redacted file and a hashshadow file which you can later use to unredact.
 
 ```json
 // .hashshadow.json
@@ -53,7 +53,7 @@ this is my ip:127.0.0.1. my email is broot@outlook.com. secret link is github.co
 
 ## Advance usage
 
-To redact multiple files in a folder with sub directories and output a newly created directory.
+You can redact multiple files in a folder with sub directories and output the files into a newly created directory.
 
 Consider the below folder containing multiple log files with sub directory.
 
