@@ -66,8 +66,9 @@ foldertoredact
 ├── ip_test.txt
 ├── nric.txt
 └── subdir
+    └── ip_test copy.txt
 
-1 directory, 5 files
+1 directory, 6 files
 ```
 
 To redact all of log files in the folder and place them in a new folder:
@@ -82,10 +83,11 @@ newfolder
 ├── redacted_cctest.txt
 ├── redacted_ip_test 3.txt
 ├── redacted_ip_test 4.txt
+├── redacted_ip_test copy.txt
 ├── redacted_ip_test.txt
 └── redacted_nric.txt
 
-0 directories, 5 files
+0 directories, 6 files
 ```
 
 Besides the core regex patterns of SG NRIC, domain names, emails, ip addresses, base64 strings and credit cards, you can also define custom regex patterns to redact them from your log files.
