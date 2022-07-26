@@ -13,7 +13,7 @@ redactor 'this is my ip:127.0.0.1. my email is broot@outlook.com. secret link is
 To redact a text glob from terminal.
 
 ```bash
-pyredactkit 'this is my ip:127.0.0.1. my email is broot@outlook.com. secret link is github.com'
+prk 'this is my ip:127.0.0.1. my email is broot@outlook.com. secret link is github.com'
 ```
 
 This will create a redacted file and a hashshadow file which you can later use to unredact.
@@ -32,16 +32,16 @@ This will create a redacted file and a hashshadow file which you can later use t
 this is my ip:a9581c73-05cb-428e-8c62-8bf1521a8aa1. my email is 5f7aa522-86e5-4ca7-83ae-09fbb5a1044b. secret link is 983b017a-98a5-4763-aa6d-a8ad69db20bc
 ```
 
-To redact a single file from terminal.
+To redact a single file from terminal. PyRedactKit will automatically detect if it's a valid file and start processing.
 
 ```bash
-pyredactkit -f test.txt 
+prk test.txt 
 ```
 
 To Unredact a redacted file.
 
 ```bash
-pyredactkit -f redacted_test.txt -u .hashshadow_test.txt.json 
+prk redacted_test.txt -u .hashshadow_test.txt.json 
 ```
 
 This will create an unredacted file which contains the original unmasked data.
@@ -74,7 +74,7 @@ foldertoredact
 To redact all of log files in the folder and place them in a new folder:
 
 ```bash
-pyredactkit -f foldertoredact -d newfolder
+prk foldertoredact -d newfolder
 ```
 
 ```bash
@@ -116,7 +116,7 @@ To redact using custom regex pattern, create a custom json file as per format be
         ]
     },
     {
-        "pattern": "(?i)^((facebook|fb)(.{0,20})?['\\\"][0-9a-f]{32}['\\\"])$",
+        "pattern": "(?i)^((facebook|fb)(.{0,20})?['\\\"][0-9a]{32}['\\\"])$",
         "type": [
             "API Keys",
             "Bug Bounty",
@@ -128,5 +128,5 @@ To redact using custom regex pattern, create a custom json file as per format be
 ```
 
 ```bash
-pyredactkit -f file -c customregex.json
+prk file -c customregex.json
 ```
