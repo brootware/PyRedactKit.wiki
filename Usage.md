@@ -1,10 +1,4 @@
-To use via docker
-
-```bash
-docker run -v "$(pwd):/home/nonroot/workdir" brootware/pyredactkit 'This is my ip: 127.0.0.1. My email is brute@gmail.com. My favorite secret link is github.com'
-```
-
-## Quick Installation and basic usage
+## Installation and basic usage via PIP
 
 ```bash
 python -m pip install --upgrade pyredactkit
@@ -57,7 +51,7 @@ This will create an unredacted file which contains the original unmasked data.
 this is my ip:127.0.0.1. my email is broot@outlook.com. secret link is github.com
 ```
 
-## Advance usage
+### Advance usage
 
 You can redact multiple files in a folder with sub directories and output the files into a newly created directory.
 
@@ -135,4 +129,34 @@ To redact using custom regex pattern, create a custom json file as per format be
 
 ```bash
 prk file -c customregex.json
+```
+
+## Usage via docker
+
+To redact a text glob from terminal via docker. 
+
+```bash
+docker run -v "$(pwd):/home/nonroot/workdir" brootware/pyredactkit 'This is my ip: 127.0.0.1. My email is brute@gmail.com. My favorite secret link is github.com'
+```
+
+Dockerized pyredactkit will create a redacted file and a hashshadow file which you can later use to unredact in your host OS.
+
+```json
+// .hashshadow.json
+{
+  "5f7aa522-86e5-4ca7-83ae-09fbb5a1044b": "broot@outlook.com",
+  "983b017a-98a5-4763-aa6d-a8ad69db20bc": "github.com",
+  "a9581c73-05cb-428e-8c62-8bf1521a8aa1": "127.0.0.1"
+}
+```
+
+```txt
+<!-- redacted.txt -->
+this is my ip:a9581c73-05cb-428e-8c62-8bf1521a8aa1. my email is 5f7aa522-86e5-4ca7-83ae-09fbb5a1044b. secret link is 983b017a-98a5-4763-aa6d-a8ad69db20bc
+```
+
+To redact a single file from terminal.
+
+```bash
+docker run -v "$(pwd):/home/nonroot/workdir" brootware/pyredactkit file.txt
 ```
